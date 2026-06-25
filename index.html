@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>j.com.ly | المنصة الاحترافية لتوليد وتصميم الرموز المفضلة Favicon</title>
+    
+    <!-- Modern Tailwind CSS via Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#334155',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- JSZip CDN for creating ZIP packages -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <style>
+        /* 1. Strict System Font Stack Implementation */
+        * {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+        }
+
+        /* 2. Pearlescent & Iridescent Design System */
+        .bg-pearl-base {
+            background-color: #FFFFFF;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(238, 230, 255, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(215, 245, 240, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 242, 215, 0.3) 0%, transparent 50%);
+        }
+
+        .pearl-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 4px 30px rgba(0, 0, 0, 0.02),
+                inset 0 1px 3px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Holographic Accents */
+        .holographic-glow {
+            background: linear-gradient(135deg, #c3dafe 0%, #fed7e2 50%, #e0f2fe 100%);
+            mix-blend-mode: multiply;
+            filter: blur(80px);
+            opacity: 0.5;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        @keyframes float-reverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(-3deg); }
+        }
+
+        .animate-float-slow {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .animate-float-reverse {
+            animation: float-reverse 7s ease-in-out infinite;
+        }
+
+        /* Checkerboard background for transparent image preview */
+        .checkerboard {
+            background-image: linear-gradient(45deg, #f3f4f6 25%, transparent 25%), 
+                              linear-gradient(-45deg, #f3f4f6 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #f3f4f6 75%), 
+                              linear-gradient(-45deg, transparent 75%, #f3f4f6 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+            background-color: #ffffff;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Typography Hierarchy overrides */
+        h1, h2, h3 {
+            letter-spacing: -0.025em;
+        }
+    </style>
+</head>
+<body class="bg-pearl-base text-gray-900 min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Holographic Background Elements -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-12 left-10 w-96 h-96 holographic-glow rounded-full"></div>
+        <div class="absolute top-1/3 right-10 w-96 h-96 holographic-glow rounded-full" style="background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 50%, #fef3c7 100%);"></div>
+    </div>
+
+    <!-- Header System -->
+    <header class="sticky top-0 z-40 pearl-card border-b border-gray-200/50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-pink-500 flex items-center justify-center shadow-md text-white font-bold text-xl border border-white/20">
+                    j
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-gray-900">j<span class="text-indigo-600">.com.ly</span></span>
+                    <span class="block text-[10px] text-gray-500 font-medium">الجيل القادم من تصميم الأيقونات</span>
+                </div>
+            </div>
+
+            <!-- Navigation / Actions -->
+            <div class="flex items-center gap-3">
+                <button onclick="openModal('introModal')" class="hidden md:flex items-center gap-2 px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 bg-white/80 hover:bg-white rounded-lg transition-all border border-gray-200/60 shadow-sm" aria-label="دليل الاستخدام">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    دليل الاستخدام
+                </button>
+                <button onclick="openModal('aboutModal')" class="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 bg-white/80 hover:bg-white rounded-lg transition-all border border-gray-200/60 shadow-sm" aria-label="عن المنصة">
+                    <svg class="w-4 h-4 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    عن المنصة
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Master Layout Wrapper -->
+    <main id="main-content" class="flex-1 z-10">
+
+        <!-- COMPONENT 1: Hero Section (Super-App Style) -->
+        <section class="relative py-20 px-6 overflow-hidden">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Right Hero Callout -->
+                <div class="lg:col-span-7 space-y-6 text-right">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        ✨ دقة وجودة فائقة لجميع المتصفحات والأنظمة
+                    </span>
+                    <h1 class="text-4xl lg:text-6xl font-black text-gray-900 leading-tight">
+                        منصة تصميم الرموز المفضلة <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500">Super-App Favicon</span>
+                    </h1>
+                    <p class="text-lg text-charcoal leading-relaxed max-w-2xl">
+                        قم بتوليد حزمة الأيقونات المفضلة لموقعك بالكامل بضغطة زر واحدة. توافق تام مع معايير الويب الحديثة، شاشات Retina، أنظمة iOS، و Android.
+                    </p>
+                    
+                    <!-- App Deployment Triggers -->
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#workspace" class="px-8 py-4 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-xl shadow-lg transition-all flex items-center gap-3 hover:-translate-y-0.5 transform" aria-label="ابدأ التصميم الآن">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                            ابدأ التصميم مجاناً
+                        </a>
+                        <button onclick="openModal('introModal')" class="px-6 py-4 bg-white/80 hover:bg-white text-gray-700 font-semibold rounded-xl border border-gray-200 shadow-sm transition-all flex items-center gap-2" aria-label="مشاهدة الشرح">
+                            <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path></svg>
+                            شرح طريقة التركيب
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Left Floating Asset Array -->
+                <div class="lg:col-span-5 relative flex items-center justify-center min-h-[350px]">
+                    <!-- Symmetrical Floating Pearlescent Tokens -->
+                    <div class="absolute w-64 h-64 bg-gradient-to-tr from-purple-300 to-indigo-300 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+                    
+                    <!-- Token 1: SVG Master -->
+                    <div class="absolute z-10 -top-6 left-10 w-24 h-24 pearl-card rounded-2xl p-4 flex flex-col items-center justify-center shadow-lg animate-float-slow border border-white/80">
+                        <span class="text-xs font-bold text-indigo-600">SVG</span>
+                        <svg class="w-10 h-10 text-indigo-500 mt-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+
+                    <!-- Token 2: Apple Touch -->
+                    <div class="absolute z-20 top-20 right-4 w-28 h-28 pearl-card rounded-3xl p-4 flex flex-col items-center justify-center shadow-xl animate-float-reverse border border-white/80">
+                        <span class="text-xs font-bold text-pink-500">APPLE</span>
+                        <div class="w-12 h-12 bg-gradient-to-tr from-pink-500 to-rose-400 rounded-xl mt-2 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+                            
+                        </div>
+                    </div>
+
+                    <!-- Token 3: ICO Classic -->
+                    <div class="absolute z-10 bottom-2 left-16 w-20 h-20 pearl-card rounded-xl p-3 flex flex-col items-center justify-center shadow-md animate-float-slow border border-white/80">
+                        <span class="text-[10px] font-bold text-emerald-600">ICO</span>
+                        <div class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center mt-1 font-bold text-xs">
+                            16
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMPONENT 2: Overlapping Isometric Mockup Section -->
+        <section class="py-24 px-6 bg-gradient-to-b from-white/40 to-transparent relative">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Visual Isometric Side -->
+                <div class="lg:col-span-6 relative flex justify-center items-center min-h-[400px]">
+                    <!-- Pastel circular backdrops to anchor visual weight -->
+                    <div class="absolute w-80 h-80 rounded-full bg-indigo-100/60 blur-2xl z-0"></div>
+                    <div class="absolute w-60 h-60 rounded-full bg-pink-100/50 blur-xl -translate-x-12 translate-y-12 z-0"></div>
+
+                    <!-- Overlapping Mockup Container -->
+                    <div class="relative z-10 w-full max-w-md space-y-4 transform -skew-y-3 -rotate-3 transition-transform hover:rotate-0 hover:skew-y-0 duration-700">
+                        <!-- Browser Mockup (Primary) -->
+                        <div class="pearl-card rounded-xl shadow-2xl p-4 border border-white/80 transform translate-x-6 -translate-y-4">
+                            <div class="flex items-center gap-1.5 pb-3 border-b border-gray-100">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+                                <span class="text-[10px] text-gray-400 mr-2 font-mono">https://your-brand.com</span>
+                            </div>
+                            <div class="py-8 text-center text-xs text-gray-400">
+                                <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg mb-2 shadow-md">j</div>
+                                <p class="font-bold text-gray-700">معاينة ظهور الأيقونة الفائقة</p>
+                                <p class="text-[10px] text-gray-400 mt-1">تظهر بوضوح فائق في علامات تبويب المتصفح</p>
+                            </div>
+                        </div>
+
+                        <!-- Mobile App Screen Mockup (Overlapping Secondary) -->
+                        <div class="pearl-card rounded-2xl shadow-xl p-4 border border-white/80 max-w-xs mx-auto transform -translate-x-12 -translate-y-12">
+                            <div class="bg-gray-950 text-white rounded-xl p-3 text-center space-y-2">
+                                <div class="w-8 h-8 mx-auto rounded-lg bg-pink-500 flex items-center justify-center text-white font-bold text-sm">j</div>
+                                <p class="text-[10px] font-bold">تطبيق الهاتف الذكي</p>
+                                <div class="h-1.5 w-16 bg-gray-800 mx-auto rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="lg:col-span-6 space-y-6 text-right">
+                    <span class="text-xs font-bold text-pink-600 uppercase tracking-widest">مظهر متناسق واحترافي</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
+                        أيقونة واحدة، حضور متكامل على جميع الشاشات والأجهزة
+                    </h2>
+                    <p class="text-charcoal leading-relaxed">
+                        سواء كان عميلك يتصفح موقعك عبر هاتف آيفون، جهاز لوحي يعمل بنظام أندرويد، أو متصفح مكتبي تقليدي، فإن الأيقونات التي نولدها تضمن تجربة بصرية مذهلة ومطابقة لأعلى المواصفات القياسية.
+                    </p>
+                    <ul class="space-y-3 pt-2">
+                        <li class="flex items-center gap-2 text-sm text-gray-700 justify-start">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>توليد تلقائي لملف <strong>site.webmanifest</strong> لمتصفحات كروم وأندرويد.</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-700 justify-start">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>دعم مقاسات Apple Touch Icon بدقة 180x180 بكسل.</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-gray-700 justify-start">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>أكواد HTML جاهزة للنسخ المباشر لتبسيط عملية التطوير.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE WORKSPACE (The Core Application) -->
+        <section id="workspace" class="py-20 px-6 bg-white/60 relative border-t border-b border-gray-100">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-4 max-w-3xl mx-auto">
+                    <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">مساحة العمل التفاعلية</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-gray-900">ابدأ في تشكيل هويتك الرقمية الآن</h2>
+                    <p class="text-charcoal text-sm">اختر الطريقة المناسبة لك؛ إما برفع شعار مسبق الصنع وتعديله، أو عبر استخدام صانع الأيقونات الذكي لتوليد نصوص ورموز تعبيرية.</p>
+                </div>
+
+                <!-- Main Grid: Left Workspace Controls & Right Live Previews -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left Panel: Editor & Controls (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- Quick Creator Switcher -->
+                        <div class="pearl-card rounded-2xl p-2 flex gap-2">
+                            <button onclick="switchMode('upload')" id="mode-upload" class="flex-1 py-3 text-center text-xs font-bold rounded-xl transition-all bg-gradient-to-r from-indigo-600 to-pink-500 text-white shadow-md focus:outline-none" aria-label="تحميل وتعديل صورة">
+                                📥 رفع صورة وتعديلها
+                            </button>
+                            <button onclick="switchMode('generate')" id="mode-generate" class="flex-1 py-3 text-center text-xs font-bold rounded-xl transition-all text-gray-500 hover:text-gray-900 hover:bg-gray-100 focus:outline-none" aria-label="صانع الأيقونات الذكي">
+                                🎨 صانع الأيقونات الذكي
+                            </button>
+                        </div>
+
+                        <!-- Upload Mode Workspace -->
+                        <div id="upload-workspace" class="pearl-card rounded-2xl p-6 space-y-6">
+                            <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                رفع وتخصيص الشعار الخاص بك
+                            </h3>
+
+                            <!-- Drag & Drop Zone -->
+                            <div id="dropZone" class="border-2 border-dashed border-gray-300 hover:border-indigo-500 rounded-xl p-8 text-center cursor-pointer transition-all duration-300 bg-white/40 relative group overflow-hidden">
+                                <input type="file" id="fileInput" class="hidden" accept="image/*">
+                                
+                                <div id="uploadContent" class="flex flex-col items-center justify-center space-y-4">
+                                    <div class="w-14 h-14 bg-indigo-50 text-indigo-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform border border-indigo-100">
+                                        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-800 font-semibold text-sm">اسحب وأفلت صورتك هنا، أو تصفح ملفاتك</p>
+                                        <p class="text-gray-500 text-xs mt-1">يدعم PNG, JPG, WebP, SVG (يفضل أبعاد مربعة)</p>
+                                    </div>
+                                </div>
+
+                                <!-- Loading State -->
+                                <div id="loadingState" class="hidden absolute inset-0 bg-white/95 flex flex-col items-center justify-center z-10">
+                                    <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-3"></div>
+                                    <p class="text-indigo-600 font-bold text-sm">جاري معالجة وتوليد الأبعاد والرموز...</p>
+                                </div>
+                            </div>
+
+                            <!-- Live Editor Controls -->
+                            <div class="space-y-4 border-t border-gray-100 pt-6">
+                                <h4 class="text-xs font-bold text-gray-500 uppercase">أدوات تعديل وتخصيص الأيقونة</h4>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- BG Color & Transparency -->
+                                    <div class="bg-gray-50/80 p-4 rounded-xl border border-gray-200/60 space-y-3">
+                                        <label class="block text-xs text-gray-600 font-semibold" for="bgType">خلفية الأيقونة</label>
+                                        <div class="flex items-center gap-3">
+                                            <input type="color" id="bgColor" value="#ffffff" onchange="updateEditor()" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent" aria-label="اختر لون الخلفية">
+                                            <select id="bgType" onchange="updateEditor()" class="flex-1 bg-white text-xs text-gray-800 rounded-lg px-2 py-1.5 border border-gray-200 outline-none focus:border-indigo-500">
+                                                <option value="transparent">شفافة (موصى بها)</option>
+                                                <option value="solid">لون مصمت</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Border Radius (Roundness) -->
+                                    <div class="bg-gray-50/80 p-4 rounded-xl border border-gray-200/60 space-y-3">
+                                        <div class="flex justify-between items-center">
+                                            <label class="text-xs text-gray-600 font-semibold" for="borderRadius">حواف دائرية (Roundness)</label>
+                                            <span id="radiusVal" class="text-xs text-indigo-600 font-bold font-mono">0%</span>
+                                        </div>
+                                        <input type="range" id="borderRadius" min="0" max="50" value="0" oninput="updateEditor()" class="w-full accent-indigo-600" aria-label="تعديل تدوير الحواف">
+                                    </div>
+
+                                    <!-- Zoom / Padding -->
+                                    <div class="bg-gray-50/80 p-4 rounded-xl border border-gray-200/60 space-y-3">
+                                        <div class="flex justify-between items-center">
+                                            <label class="text-xs text-gray-600 font-semibold" for="padding">الهامش الداخلي (Padding)</label>
+                                            <span id="paddingVal" class="text-xs text-indigo-600 font-bold font-mono">0%</span>
+                                        </div>
+                                        <input type="range" id="padding" min="0" max="40" value="0" oninput="updateEditor()" class="w-full accent-indigo-600" aria-label="تعديل الهامش الداخلي">
+                                    </div>
+
+                                    <!-- Shadow effect simulated in previews -->
+                                    <div class="bg-gray-50/80 p-4 rounded-xl border border-gray-200/60 space-y-3">
+                                        <label class="block text-xs text-gray-600 font-semibold" for="shadowEffect">تأثير الظل</label>
+                                        <select id="shadowEffect" onchange="updateEditor()" class="w-full bg-white text-xs text-gray-800 rounded-lg px-2 py-1.5 border border-gray-200 outline-none focus:border-indigo-500">
+                                            <option value="none">بدون ظل</option>
+                                            <option value="shadow-sm">ظل خفيف</option>
+                                            <option value="shadow-lg">ظل قوي واحترافي</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Smart Generator Mode Workspace -->
+                        <div id="generate-workspace" class="pearl-card rounded-2xl p-6 space-y-6 hidden">
+                            <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                                صانع الأيقونات الذكي (نصوص ورموز تعبيرية)
+                            </h3>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Left: Inputs -->
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs text-gray-500 font-semibold mb-2">نوع الأيقونة الذكية</label>
+                                        <div class="flex gap-2">
+                                            <button onclick="setGenType('text')" id="gen-type-text" class="flex-1 py-2 text-xs font-bold rounded-lg bg-indigo-600 text-white focus:outline-none" aria-label="صنع أيقونة نصية">نص / حرف</button>
+                                            <button onclick="setGenType('emoji')" id="gen-type-emoji" class="flex-1 py-2 text-xs font-bold rounded-lg bg-gray-100 text-gray-600 hover:text-gray-900 focus:outline-none" aria-label="صنع أيقونة رمز تعبيري">رمز تعبيري Emoji</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Text Input Controls -->
+                                    <div id="gen-text-controls" class="space-y-3">
+                                        <div>
+                                            <label class="block text-xs text-gray-600 mb-1" for="genText">الحرف أو الرمز (أقصى حد حرفين)</label>
+                                            <input type="text" id="genText" value="J" maxlength="2" oninput="generateSmartIcon()" class="w-full bg-white text-gray-900 rounded-lg px-3 py-2 border border-gray-200 outline-none focus:border-indigo-500 font-mono text-center text-lg">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div>
+                                                <label class="block text-xs text-gray-500 mb-1" for="genTextColor">لون النص</label>
+                                                <input type="color" id="genTextColor" value="#ffffff" onchange="generateSmartIcon()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent" aria-label="لون النص">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs text-gray-500 mb-1" for="genTextBg">لون الخلفية</label>
+                                                <input type="color" id="genTextBg" value="#4f46e5" onchange="generateSmartIcon()" class="w-full h-8 rounded cursor-pointer border-0 bg-transparent" aria-label="لون الخلفية">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Emoji Input Controls -->
+                                    <div id="gen-emoji-controls" class="space-y-3 hidden">
+                                        <div>
+                                            <label class="block text-xs text-gray-600 mb-1" for="genEmoji">اختر الرمز التعبيري</label>
+                                            <select id="genEmoji" onchange="generateSmartIcon()" class="w-full bg-white text-gray-900 rounded-lg px-3 py-2 border border-gray-200 outline-none focus:border-indigo-500 text-lg">
+                                                <option value="🚀">🚀 صاروخ</option>
+                                                <option value="💻">💻 برمجة</option>
+                                                <option value="🔥">🔥 مميز</option>
+                                                <option value="💡">💡 فكرة</option>
+                                                <option value="🎯">🎯 هدف</option>
+                                                <option value="💎">💎 جوهرة</option>
+                                                <option value="⚡">⚡ سريع</option>
+                                                <option value="🎨">🎨 تصميم</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right: Live Creator Preview -->
+                                <div class="flex flex-col items-center justify-center bg-gray-50/50 border border-gray-200 rounded-xl p-6">
+                                    <p class="text-xs text-gray-500 mb-4">معاينة لوحة التصميم</p>
+                                    <div class="w-32 h-32 checkerboard rounded-2xl flex items-center justify-center p-2 shadow-inner relative">
+                                        <canvas id="creatorCanvas" class="w-full h-full object-contain rounded-lg shadow-lg"></canvas>
+                                    </div>
+                                    <button onclick="applySmartIcon()" class="mt-4 px-4 py-2 bg-gradient-to-r from-indigo-600 to-pink-500 hover:from-indigo-700 hover:to-pink-600 text-white text-xs font-bold rounded-lg transition-all shadow-md focus:outline-none" aria-label="تطبيق التصميم">
+                                        تطبيق هذا التصميم كأيقونة رئيسية
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview & Code Generation Section -->
+                        <div id="previewSection" class="pearl-card rounded-2xl p-6 space-y-6">
+                            <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+                                <h3 class="text-gray-900 font-bold flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    الرموز الجاهزة للتصدير
+                                </h3>
+                                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">جاهز للتحميل ✓</span>
+                            </div>
+
+                            <!-- Code Block for Integration -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <label class="text-xs text-gray-500 font-semibold" for="htmlSnippet">أكواد HTML لإضافتها لموقعك (<span class="font-mono">&lt;head&gt;</span>)</label>
+                                    <button onclick="copyCode()" class="text-xs text-indigo-600 hover:text-indigo-800 flex items-center gap-1 font-bold focus:outline-none" aria-label="نسخ الكود">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                                        نسخ الكود
+                                    </button>
+                                </div>
+                                <pre class="bg-gray-900 p-4 rounded-xl border border-gray-800 text-left text-xs text-gray-300 font-mono overflow-x-auto" style="direction: ltr;" id="htmlSnippet">&lt;!-- Favicons generated by j.com.ly --&gt;
+&lt;link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"&gt;
+&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;
+&lt;link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"&gt;
+&lt;link rel="manifest" href="/site.webmanifest"&gt;
+&lt;meta name="theme-color" content="#4f46e5"&gt;</pre>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Panel: Live Mockups & Downloads (5 Cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        
+                        <!-- Live Mockups -->
+                        <div class="pearl-card rounded-2xl p-6 space-y-6">
+                            <h3 class="text-sm font-bold text-gray-800 flex items-center justify-between">
+                                <span>محاكاة حية للاستخدام الواقعي</span>
+                                <span class="text-xs text-gray-400">محدث تلقائياً</span>
+                            </h3>
+
+                            <!-- Mockup 1: Browser Tab -->
+                            <div class="space-y-2">
+                                <p class="text-xs text-gray-500 font-semibold">علامة تبويب المتصفح:</p>
+                                <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm">
+                                    <div class="bg-gray-50 px-4 py-2 flex items-center gap-2">
+                                        <div class="flex gap-1">
+                                            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                                            <div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                                        </div>
+                                        <!-- Tab -->
+                                        <div class="bg-white text-xs text-gray-700 px-3 py-1 rounded-t-lg flex items-center gap-2 max-w-[160px] truncate border-t border-x border-gray-200/50">
+                                            <img id="tabMockupIcon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Crect width='24' height='24' rx='4'/%3E%3C/svg%3E" class="w-4 h-4 rounded object-contain" alt="Favicon Preview" width="16" height="16">
+                                            <span class="truncate font-medium">موقعك الجديد | j.com.ly</span>
+                                        </div>
+                                    </div>
+                                    <div class="h-6 bg-white border-t border-gray-100 px-3 flex items-center">
+                                        <div class="w-full bg-gray-50 h-4 rounded text-[9px] text-gray-400 px-2 flex items-center">
+                                            https://yourwebsite.com
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mockup 2: Google Search Result -->
+                            <div class="space-y-2">
+                                <p class="text-xs text-gray-500 font-semibold">نتائج بحث جوجل (الجوال):</p>
+                                <div class="bg-white text-gray-900 p-4 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-7 h-7 rounded-full bg-gray-50 flex items-center justify-center overflow-hidden border border-gray-200">
+                                            <img id="googleMockupIcon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Crect width='24' height='24' rx='4'/%3E%3C/svg%3E" class="w-5 h-5 rounded object-contain" alt="Search Preview" width="20" height="20">
+                                        </div>
+                                        <div>
+                                            <span class="block text-xs font-semibold text-gray-800">موقعك الإلكتروني</span>
+                                            <span class="block text-[9px] text-gray-400">https://yourwebsite.com</span>
+                                        </div>
+                                    </div>
+                                    <h4 class="text-blue-800 text-xs font-bold hover:underline cursor-pointer">تصميم فريد وتجربة مستخدم مذهلة لعملائك</h4>
+                                    <p class="text-[10px] text-gray-500 leading-relaxed">اكتشف الحلول المبتكرة التي نقدمها لمساعدتك في بناء وتطوير علامتك التجارية الرقمية بكل سهولة واحترافية...</p>
+                                </div>
+                            </div>
+
+                            <!-- Mockup 3: Mobile Home Screen Icon -->
+                            <div class="space-y-2">
+                                <p class="text-xs text-gray-500 font-semibold">أيقونة الشاشة الرئيسية للهاتف (iOS/Android):</p>
+                                <div class="relative h-28 rounded-xl overflow-hidden bg-cover bg-center flex flex-col items-center justify-center gap-2" style="background-image: url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=500&auto=format&fit=crop&q=60');">
+                                    <div class="absolute inset-0 bg-black/30 backdrop-blur-[1px]"></div>
+                                    <div class="relative z-10 flex flex-col items-center gap-1">
+                                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center p-1 shadow-lg border border-white/30">
+                                            <img id="phoneMockupIcon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Crect width='24' height='24' rx='4'/%3E%3C/svg%3E" class="w-full h-full rounded-lg object-contain" alt="App Preview" width="48" height="48">
+                                        </div>
+                                        <span class="text-[9px] font-bold text-white drop-shadow-md">تطبيقك</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Export & Package Downloads -->
+                        <div class="pearl-card rounded-2xl p-6 space-y-6">
+                            <h3 class="text-sm font-bold text-gray-800 flex items-center justify-between">
+                                <span>تحميل حزم الأيقونات</span>
+                                <span class="text-xs text-indigo-600 font-mono font-bold">ZIP / PNG</span>
+                            </h3>
+
+                            <!-- Big Download Button -->
+                            <button onclick="downloadZipPackage()" id="downloadZipBtn" class="w-full py-4 px-6 bg-gradient-to-r from-indigo-600 to-pink-500 hover:from-indigo-700 hover:to-pink-600 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-3 border border-white/10 focus:outline-none" aria-label="تحميل حزمة ZIP">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                تحميل الحزمة الكاملة للمطورين (ZIP)
+                            </button>
+                            <p class="text-[10px] text-gray-400 text-center leading-relaxed">تحتوي الحزمة على ملفات PNG بجميع المقاسات المطلوبة ومستند الويب (Webmanifest) وملف أيقونة المتصفح التقليدي.</p>
+
+                            <!-- Individual Sizes List -->
+                            <div class="space-y-3 border-t border-gray-100 pt-4">
+                                <h4 class="text-xs font-bold text-gray-500">تنزيل مقاسات فردية:</h4>
+                                
+                                <div class="grid grid-cols-2 gap-2" id="sizesContainer">
+                                    <!-- Size Row 16x16 -->
+                                    <div class="bg-gray-50/60 border border-gray-200/50 p-2 rounded-xl flex items-center justify-between">
+                                        <div>
+                                            <span class="block text-xs font-bold text-gray-700">Favicon (16x16)</span>
+                                            <span class="block text-[8px] text-gray-400">للمتصفحات القديمة</span>
+                                        </div>
+                                        <button onclick="downloadSingleSize(16)" class="p-1.5 bg-white hover:bg-indigo-600 text-gray-500 hover:text-white rounded-lg border border-gray-200 shadow-sm transition-all focus:outline-none" aria-label="تحميل مقاس 16">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Size Row 32x32 -->
+                                    <div class="bg-gray-50/60 border border-gray-200/50 p-2 rounded-xl flex items-center justify-between">
+                                        <div>
+                                            <span class="block text-xs font-bold text-gray-700">Favicon (32x32)</span>
+                                            <span class="block text-[8px] text-gray-400">للمتصفحات الحديثة</span>
+                                        </div>
+                                        <button onclick="downloadSingleSize(32)" class="p-1.5 bg-white hover:bg-indigo-600 text-gray-500 hover:text-white rounded-lg border border-gray-200 shadow-sm transition-all focus:outline-none" aria-label="تحميل مقاس 32">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                        </button>
+                                    </div>
+
+                                    <!-- Size Row 180x180 -->
+                                    <div class="bg-gray-50/60 border border-gray-200/50 p-2 rounded-xl flex items-center justify-between">
+                                        <div>
+                                            <span class="block text-xs font-bold text-gray-700">Apple Icon (180x180)</span>
+                                            <span class="block text-[8px] text-gray-400">لشاشات الآيفون</span>
+                                        </div>
+                                        <button onclick="downloadSingleSize(180)" class="p-1.5 bg-white hover:bg-indigo-600 text-gray-500 hover:text-white rounded-lg border border-gray-200 shadow-sm transition-all focus:outline-none" aria-label="تحميل مقاس 180">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                        </button>
+                                    </div>
+
+                                    <!-- Size Row 512x512 -->
+                                    <div class="bg-gray-50/60 border border-gray-200/50 p-2 rounded-xl flex items-center justify-between">
+                                        <div>
+                                            <span class="block text-xs font-bold text-gray-700">Android (512x512)</span>
+                                            <span class="block text-[8px] text-gray-400">لتطبيقات الويب PWA</span>
+                                        </div>
+                                        <button onclick="downloadSingleSize(512)" class="p-1.5 bg-white hover:bg-indigo-600 text-gray-500 hover:text-white rounded-lg border border-gray-200 shadow-sm transition-all focus:outline-none" aria-label="تحميل مقاس 512">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMPONENT 3: Alternating Feature Rows -->
+        <section class="py-24 px-6 space-y-24 max-w-7xl mx-auto">
+            <!-- Row A -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 text-right">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">أمان وخصوصية تامة</span>
+                    <h3 class="text-3xl font-extrabold text-gray-900 leading-tight">معالجة محلية بالكامل داخل متصفحك</h3>
+                    <p class="text-charcoal leading-relaxed">
+                        نحن نقدر خصوصية بياناتك وملفاتك. جميع عمليات معالجة الصور، تغيير الحجم، وتوليد الأيقونات تتم محلياً 100% داخل جهازك عبر المتصفح دون رفع أي ملف إلى خوادم خارجية.
+                    </p>
+                    <div class="p-4 bg-indigo-50/50 rounded-xl border border-indigo-100/80 text-xs text-indigo-800">
+                        🛡️ بياناتك آمنة تماماً ولا يمكن لأي طرف ثالث الوصول لشعاراتك أو تصاميمك الشخصية.
+                    </div>
+                </div>
+                <!-- Left-aligned minimalist wireframe device outline -->
+                <div class="lg:col-span-6 relative flex items-center justify-center min-h-[300px]">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-20">
+                        <svg class="w-80 h-80 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" stroke-dasharray="2,2"></circle>
+                            <circle cx="50" cy="50" r="30" stroke-dasharray="4,4"></circle>
+                            <circle cx="50" cy="50" r="20"></circle>
+                            <line x1="50" y1="0" x2="50" y2="100"></line>
+                            <line x1="0" y1="50" x2="100" y2="50"></line>
+                        </svg>
+                    </div>
+                    <div class="relative z-10 w-64 h-48 bg-white rounded-2xl border border-gray-200 shadow-xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-xs text-gray-400 border-b border-gray-100 pb-2">
+                            <span>جدار الحماية النشط</span>
+                            <span class="text-emerald-500 font-bold">آمن ✓</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="h-2 w-3/4 bg-gray-100 rounded"></div>
+                            <div class="h-2 w-1/2 bg-gray-100 rounded"></div>
+                            <div class="h-2 w-2/3 bg-gray-100 rounded"></div>
+                        </div>
+                        <div class="text-[10px] text-gray-400 text-center">تشفير محلي بالكامل (Client-Side)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row B -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 order-last lg:order-first relative flex items-center justify-center min-h-[300px]">
+                    <div class="relative w-72 h-72">
+                        <div class="absolute top-4 left-4 w-48 h-48 rounded-full bg-gradient-to-tr from-pink-100 to-indigo-100 border border-white shadow-lg p-4 flex flex-col justify-center items-center">
+                            <span class="text-[10px] text-gray-400 font-bold">سرعة الاستجابة</span>
+                            <span class="text-2xl font-black text-gray-800">99.9%</span>
+                            <svg class="w-24 h-8 text-indigo-500 mt-2" fill="none" stroke="currentColor" viewBox="0 0 100 30">
+                                <path d="M0,15 Q15,5 30,20 T60,10 T90,25" stroke-width="2" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-4 right-4 w-40 h-40 rounded-full bg-white border border-gray-200 shadow-md p-4 flex flex-col justify-center items-center">
+                            <span class="text-[10px] text-gray-400 font-bold">زمن التوليد</span>
+                            <span class="text-xl font-bold text-emerald-600">0.2 ثانية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-6 space-y-6 text-right">
+                    <span class="text-xs font-bold text-pink-600 uppercase tracking-widest">سرعة وأداء متفوق</span>
+                    <h3 class="text-3xl font-extrabold text-gray-900 leading-tight">توليد فوري فائق السرعة</h3>
+                    <p class="text-charcoal leading-relaxed">
+                        بفضل استخدام خوارزميات المعالجة الحديثة على مستوى المتصفح، يتم توليد جميع المقاسات وحزم التصدير خلال أجزاء من الثانية دون أي تأخير أو انتظار.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMPONENT 4: Premium Asset Matrix (Format Grid) -->
+        <section class="py-24 px-6 bg-gradient-to-b from-transparent to-white/60">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-4 max-w-2xl mx-auto">
+                    <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">مصفوفة الصيغ المدعومة</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900">دعم شامل لجميع تنسيقات الويب</h2>
+                    <p class="text-charcoal text-sm">نحن نغطي كل الصيغ المطلوبة لبناء موقع ويب عصري متكامل ذو هوية بصرية قوية.</p>
+                </div>
+
+                <!-- 4-Column Card Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Format Card 1: ICO -->
+                    <div class="pearl-card rounded-2xl p-6 space-y-4 border border-white/80 hover:shadow-lg transition-shadow">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">ICO</div>
+                            <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded">نشط</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-900">ملف Favicon.ico التقليدي</h4>
+                            <p class="text-[11px] text-gray-500 mt-1">المقاس الكلاسيكي المعتمد لجميع متصفحات الويب القديمة والحديثة.</p>
+                        </div>
+                        <div class="pt-2">
+                            <svg class="w-full h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 100 20">
+                                <path d="M0,10 Q25,18 50,5 T100,12" stroke-width="1.5" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                        <a href="#workspace" class="block text-center py-2 bg-gray-50 hover:bg-gray-100 text-xs text-gray-700 font-semibold rounded-lg transition-colors" aria-label="توليد ملفات ICO">توليد الآن</a>
+                    </div>
+
+                    <!-- Format Card 2: PNG -->
+                    <div class="pearl-card rounded-2xl p-6 space-y-4 border border-white/80 hover:shadow-lg transition-shadow">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center font-bold text-sm">PNG</div>
+                            <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded">نشط</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-900">أيقونات PNG عالية الدقة</h4>
+                            <p class="text-[11px] text-gray-500 mt-1">مقاسات متعددة (32x32, 16x16) لشاشات العرض الحديثة فائقة الدقة.</p>
+                        </div>
+                        <div class="pt-2">
+                            <svg class="w-full h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 100 20">
+                                <path d="M0,12 Q25,5 50,15 T100,8" stroke-width="1.5" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                        <a href="#workspace" class="block text-center py-2 bg-gray-50 hover:bg-gray-100 text-xs text-gray-700 font-semibold rounded-lg transition-colors" aria-label="توليد ملفات PNG">توليد الآن</a>
+                    </div>
+
+                    <!-- Format Card 3: WebManifest -->
+                    <div class="pearl-card rounded-2xl p-6 space-y-4 border border-white/80 hover:shadow-lg transition-shadow">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-xs">JSON</div>
+                            <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded">نشط</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-900">ملف Manifest للويب</h4>
+                            <p class="text-[11px] text-gray-500 mt-1">تجهيز كامل لمتطلبات تطبيقات الويب التقدمية PWA على أندرويد.</p>
+                        </div>
+                        <div class="pt-2">
+                            <svg class="w-full h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 100 20">
+                                <path d="M0,8 Q25,15 50,7 T100,14" stroke-width="1.5" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                        <a href="#workspace" class="block text-center py-2 bg-gray-50 hover:bg-gray-100 text-xs text-gray-700 font-semibold rounded-lg transition-colors" aria-label="توليد ملفات Manifest">توليد الآن</a>
+                    </div>
+
+                    <!-- Format Card 4: Apple Touch -->
+                    <div class="pearl-card rounded-2xl p-6 space-y-4 border border-white/80 hover:shadow-lg transition-shadow">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center font-bold text-xs">APPLE</div>
+                            <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded">نشط</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-900">أيقونات Apple Touch</h4>
+                            <p class="text-[11px] text-gray-500 mt-1">دعم مثالي لشاشات الآيفون والآيباد بمقاس 180x180 بكسل.</p>
+                        </div>
+                        <div class="pt-2">
+                            <svg class="w-full h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 100 20">
+                                <path d="M0,15 Q25,8 50,12 T100,5" stroke-width="1.5" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                        <a href="#workspace" class="block text-center py-2 bg-gray-50 hover:bg-gray-100 text-xs text-gray-700 font-semibold rounded-lg transition-colors" aria-label="توليد ملفات Apple">توليد الآن</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMPONENT 5: 3D Product Showcase Divider -->
+        <section class="py-16 bg-gradient-to-r from-indigo-900 via-purple-950 to-gray-950 text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1000&auto=format&fit=crop&q=60');"></div>
+            <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-4 text-right">
+                    <span class="text-xs font-bold text-pink-400 uppercase tracking-widest">إصدارات مطورة ومستمرة</span>
+                    <h3 class="text-2xl lg:text-3xl font-extrabold">احصل على الرمز المميز فائق النقاء</h3>
+                    <p class="text-sm text-gray-300 max-w-xl">تعتمد منصتنا على محرك معالجة رسومي متقدم يضمن الحفاظ على نقاء الألوان وحدة التفاصيل حتى في أصغر المقاسات.</p>
+                </div>
+                <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-gray-200 via-slate-400 to-white shadow-2xl flex items-center justify-center p-0.5 border border-white/20 animate-float-slow">
+                    <div class="w-full h-full rounded-full bg-gradient-to-br from-gray-800 via-slate-900 to-black flex items-center justify-center">
+                        <span class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-pink-200 to-white">J</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COMPONENT 6: Conversional Call-To-Action (CTA) -->
+        <section class="py-24 px-6 relative">
+            <div class="max-w-4xl mx-auto pearl-card rounded-3xl p-12 text-center space-y-8 border border-white/80 relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-pink-100/40 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-indigo-100/40 rounded-full blur-2xl"></div>
+
+                <div class="space-y-3 relative z-10">
+                    <h3 class="text-3xl font-extrabold text-gray-900">انضم إلى مجتمع المطورين والمصممين</h3>
+                    <p class="text-charcoal text-sm max-w-lg mx-auto">اشترك في قائمتنا البريدية للحصول على آخر التحديثات والأدوات الجديدة التي نطلقها لتسهيل حياة المبرمجين.</p>
+                </div>
+
+                <div class="max-w-md mx-auto relative z-10">
+                    <form onsubmit="event.preventDefault(); showToast('شكرًا لاهتمامك! تم تسجيل بريدك بنجاح.');" class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" required placeholder="أدخل بريدك الإلكتروني" class="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-indigo-500 text-sm" aria-label="البريد الإلكتروني">
+                        <button type="submit" class="px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-xl text-sm transition-colors focus:outline-none" aria-label="اشترك الآن">اشترك الآن</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden Master Canvas for Processing -->
+    <canvas id="masterCanvas" class="hidden"></canvas>
+
+
+    <!-- COMPONENT 7: Deep Corporate Footer -->
+    <footer class="bg-gray-950 text-gray-300 border-t border-gray-900 py-16 px-6 mt-12 z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <!-- Brand Column -->
+            <div class="space-y-4 text-right">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-pink-500 flex items-center justify-center text-white font-bold text-lg">
+                        j
+                    </div>
+                    <span class="text-lg font-bold text-white">j.com.ly</span>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    منصة ليبية متكاملة لتصميم وتجهيز الأيقونات والرموز التعبيرية للمواقع والتطبيقات بأعلى المعايير العالمية المعتمدة.
+                </p>
+            </div>
+
+            <!-- Links Column 1 -->
+            <div class="space-y-3 text-right">
+                <h4 class="text-sm font-bold text-white">الأدوات والخدمات</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><a href="#workspace" class="hover:text-white transition-colors">توليد أيقونة من صورة</a></li>
+                    <li><a href="#workspace" class="hover:text-white transition-colors">صانع الأيقونات الذكي</a></li>
+                    <li><a href="#workspace" class="hover:text-white transition-colors">تصدير حزمة المطورين ZIP</a></li>
+                </ul>
+            </div>
+
+            <!-- Links Column 2 -->
+            <div class="space-y-3 text-right">
+                <h4 class="text-sm font-bold text-white">المساعدة والدعم</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><button onclick="openModal('introModal')" class="hover:text-white transition-colors focus:outline-none">دليل استخدام المنصة</button></li>
+                    <li><button onclick="openModal('aboutModal')" class="hover:text-white transition-colors focus:outline-none">عن الخدمة ومطورها</button></li>
+                    <li><a href="mailto:support@j.com.ly" class="hover:text-white transition-colors">الدعم الفني المباشر</a></li>
+                </ul>
+            </div>
+
+            <!-- Links Column 3 (SEO / Corporate Info) -->
+            <div class="space-y-3 text-right">
+                <h4 class="text-sm font-bold text-white">اتفاقية الخدمة</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    جميع الحقوق محفوظة © 2026. تلتزم المنصة بتوفير خدمة مجانية وآمنة 100% لجميع المطورين في الوطن العربي.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Copyright / Social Bar -->
+        <div class="max-w-7xl mx-auto border-t border-gray-900 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div>
+                <span>© 2026 j.com.ly. جميع الحقوق محفوظة لخدمات الويب الاحترافية.</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" onclick="openModal('introModal')" class="hover:text-white transition-colors" aria-label="شرح المنصة">شرح المنصة</a>
+                <a href="#" onclick="openModal('aboutModal')" class="hover:text-white transition-colors" aria-label="عن الخدمة">عن الخدمة</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Notification / Toast System -->
+    <div id="toast" class="fixed bottom-5 left-5 bg-white text-gray-900 px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 flex items-center gap-2 z-50 border border-gray-200">
+        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
+        <span id="toastMessage" class="text-xs font-semibold"></span>
+    </div>
+
+
+    <!-- Modal 1: About Platform (عن المنصة) -->
+    <div id="aboutModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white max-w-lg w-full rounded-2xl p-6 relative border border-gray-200 shadow-2xl">
+            <button onclick="closeModal('aboutModal')" class="absolute top-4 left-4 text-gray-400 hover:text-gray-900 font-bold text-lg focus:outline-none" aria-label="إغلاق النافذة">✕</button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">j</div>
+                <h3 class="text-lg font-bold text-gray-900">عن منصة j.com.ly</h3>
+            </div>
+            <div class="space-y-4 text-sm text-gray-600 leading-relaxed text-right">
+                <p>تعتبر منصة <strong class="text-gray-900">j.com.ly</strong> الأداة الرائدة والأكثر تطوراً لتصميم وتوليد الأيقونات المفضلة (Favicon) لتطبيقات الويب والمواقع الإلكترونية بمختلف المقاسات المعتمدة عالمياً.</p>
+                <p>نهدف إلى تبسيط عملية التطوير وتجهيز ملفات المطورين من خلال توفير أداة تجمع بين سهولة التصميم والتعديل الفوري، مع إمكانية تصدير حزم كاملة جاهزة للتركيب المباشر بضغطة زر واحدة.</p>
+                <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 text-xs text-indigo-800">
+                    💡 تم تطوير هذه المنصة لتلبي احتياجات المبرمجين والمصممين في ليبيا والوطن العربي بأحدث المعايير التقنية.
+                </div>
+            </div>
+            <button onclick="closeModal('aboutModal')" class="w-full mt-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-colors focus:outline-none" aria-label="إغلاق النافذة">إغلاق النافذة</button>
+        </div>
+    </div>
+
+
+    <!-- Modal 2: Introduction & Guide (دليل الاستخدام) -->
+    <div id="introModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white max-w-xl w-full rounded-2xl p-6 relative border border-gray-200 shadow-2xl">
+            <button onclick="closeModal('introModal')" class="absolute top-4 left-4 text-gray-400 hover:text-gray-900 font-bold text-lg focus:outline-none" aria-label="إغلاق النافذة">✕</button>
+            
+            <div class="mb-6 text-center">
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">دليل الاستخدام السريع</span>
+                <h3 class="text-xl font-extrabold text-gray-900 mt-2">كيف تستفيد من j.com.ly؟</h3>
+            </div>
+
+            <!-- Steps -->
+            <div class="space-y-4 text-right">
+                <div class="flex gap-3 items-start justify-start">
+                    <div class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-900">اختر طريقة البدء</h4>
+                        <p class="text-xs text-gray-500 mt-1">يمكنك رفع شعار شركتك الحالي أو استخدام "صانع الأيقونات الذكي" لكتابة حرف أو اختيار رمز تعبيري مخصص.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 items-start justify-start">
+                    <div class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-900">قم بالتخصيص والتعديل الفوري</h4>
+                        <p class="text-xs text-gray-500 mt-1">تحكم في هوامش الأيقونة، تدوير الحواف، لون الخلفية، والظلال من خلال لوحة التحكم الذكية مع مشاهدة المعاينة الحية.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 items-start justify-start">
+                    <div class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-900">قم بتنزيل الحزمة الكاملة</h4>
+                        <p class="text-xs text-gray-500 mt-1">اضغط على زر "تحميل الحزمة الكاملة" للحصول على ملف مضغوط يحتوي على جميع المقاسات وملف manifest الجاهز.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-100 flex gap-2">
+                <button onclick="closeModal('introModal')" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-colors focus:outline-none" aria-label="ابدأ التصميم">ابدأ التصميم الآن</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Script Logic (Strictly Bound to Global Scope, Syntax-Error Free) -->
+    <script>
+        // Global State
+        let currentImage = null;
+        let activeMode = 'upload'; // 'upload' | 'generate'
+        let genType = 'text'; // 'text' | 'emoji'
+        const sizesToGenerate = [16, 32, 48, 180, 192, 512];
+
+        // Elements
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const previewSection = document.getElementById('previewSection');
+        const tabMockupIcon = document.getElementById('tabMockupIcon');
+        const googleMockupIcon = document.getElementById('googleMockupIcon');
+        const phoneMockupIcon = document.getElementById('phoneMockupIcon');
+        const downloadZipBtn = document.getElementById('downloadZipBtn');
+        const loadingState = document.getElementById('loadingState');
+        const masterCanvas = document.getElementById('masterCanvas');
+        const masterCtx = masterCanvas.getContext('2d');
+
+        // Creator Canvas Elements
+        const creatorCanvas = document.getElementById('creatorCanvas');
+        const creatorCtx = creatorCanvas.getContext('2d');
+
+        // Initial setup
+        window.addEventListener('load', () => {
+            // Check if first visit to show onboarding
+            if (!localStorage.getItem('j_visited')) {
+                openModal('introModal');
+                localStorage.setItem('j_visited', 'true');
+            }
+            generateSmartIcon(); // Draw initial smart icon
+            loadDefaultIcon();   // Load default "j" icon for beautiful instant previews
+        });
+
+        // Trigger file input
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        // Drag and Drop Events
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('bg-indigo-50/50', 'border-indigo-500');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('bg-indigo-50/50', 'border-indigo-500');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('bg-indigo-50/50', 'border-indigo-500');
+            if (e.dataTransfer.files.length) {
+                processImage(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                processImage(fileInput.files[0]);
+            }
+        });
+
+        // Load Default Icon on Load
+        function loadDefaultIcon() {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 512;
+            tempCanvas.height = 512;
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            const grad = tempCtx.createLinearGradient(0, 0, 512, 512);
+            grad.addColorStop(0, '#6366f1');
+            grad.addColorStop(1, '#ec4899');
+            tempCtx.fillStyle = grad;
+            tempCtx.beginPath();
+            if (tempCtx.roundRect) {
+                tempCtx.roundRect(0, 0, 512, 512, 100);
+            } else {
+                tempCtx.rect(0, 0, 512, 512);
+            }
+            tempCtx.fill();
+
+            tempCtx.fillStyle = '#ffffff';
+            tempCtx.font = 'bold 300px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            tempCtx.textAlign = 'center';
+            tempCtx.textBaseline = 'middle';
+            tempCtx.fillText('j', 256, 230);
+
+            const img = new Image();
+            img.onload = () => {
+                currentImage = img;
+                renderFavicon();
+            };
+            img.src = tempCanvas.toDataURL('image/png');
+        }
+
+        // Switch Workspace Modes (Explicitly attached to window)
+        window.switchMode = function(mode) {
+            activeMode = mode;
+            const uploadBtn = document.getElementById('mode-upload');
+            const generateBtn = document.getElementById('mode-generate');
+            const uploadWs = document.getElementById('upload-workspace');
+            const generateWs = document.getElementById('generate-workspace');
+
+            if (mode === 'upload') {
+                uploadBtn.className = "flex-1 py-3 text-center text-xs font-bold rounded-xl transition-all bg-gradient-to-r from-indigo-600 to-pink-500 text-white shadow-md focus:outline-none";
+                generateBtn.className = "flex-1 py-3 text-center text-xs font-bold rounded-xl transition-all text-gray-500 hover:text-gray-900 hover:bg-gray-100 focus:outline-none";
+                uploadWs.classList.remove('hidden');
+                generateWs.classList.add('hidden');
+            } else {
+                generateBtn.className = "flex-1 py-3 text-center text-xs font-bold rounded-xl transition-all bg-gradient-to-r from-indigo-600 to-pink-500 text-white shadow-md focus:outline-none";
+                uploadBtn.className = "flex-1 py-3 text-center text-xs font-bold rounded-xl transition-all text-gray-500 hover:text-gray-900 hover:bg-gray-100 focus:outline-none";
+                generateWs.classList.remove('hidden');
+                uploadWs.classList.add('hidden');
+            }
+        };
+
+        // Set Smart Generator Type (Explicitly attached to window)
+        window.setGenType = function(type) {
+            genType = type;
+            const textBtn = document.getElementById('gen-type-text');
+            const emojiBtn = document.getElementById('gen-type-emoji');
+            const textCtrls = document.getElementById('gen-text-controls');
+            const emojiCtrls = document.getElementById('gen-emoji-controls');
+
+            if (type === 'text') {
+                textBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-indigo-600 text-white focus:outline-none";
+                emojiBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-gray-100 text-gray-600 hover:text-gray-900 focus:outline-none";
+                textCtrls.classList.remove('hidden');
+                emojiCtrls.classList.add('hidden');
+            } else {
+                emojiBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-indigo-600 text-white focus:outline-none";
+                textBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-gray-100 text-gray-600 hover:text-gray-900 focus:outline-none";
+                emojiCtrls.classList.remove('hidden');
+                textCtrls.classList.add('hidden');
+            }
+            generateSmartIcon();
+        };
+
+        // Generate Smart Icon Canvas (Explicitly attached to window)
+        window.generateSmartIcon = function() {
+            const size = 256;
+            creatorCanvas.width = size;
+            creatorCanvas.height = size;
+
+            creatorCtx.clearRect(0, 0, size, size);
+
+            if (genType === 'text') {
+                const text = document.getElementById('genText').value || 'J';
+                const textColor = document.getElementById('genTextColor').value;
+                const textBg = document.getElementById('genTextBg').value;
+
+                creatorCtx.fillStyle = textBg;
+                creatorCtx.beginPath();
+                if (creatorCtx.roundRect) {
+                    creatorCtx.roundRect(0, 0, size, size, 40);
+                } else {
+                    creatorCtx.rect(0, 0, size, size);
+                }
+                creatorCtx.fill();
+
+                creatorCtx.fillStyle = textColor;
+                creatorCtx.font = "bold 130px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+                creatorCtx.textAlign = "center";
+                creatorCtx.textBaseline = "middle";
+                creatorCtx.fillText(text.toUpperCase(), size / 2, size / 2 + 10);
+            } else {
+                const emoji = document.getElementById('genEmoji').value;
+                
+                creatorCtx.fillStyle = 'rgba(99, 102, 241, 0.1)';
+                creatorCtx.beginPath();
+                if (creatorCtx.roundRect) {
+                    creatorCtx.roundRect(0, 0, size, size, 50);
+                } else {
+                    creatorCtx.rect(0, 0, size, size);
+                }
+                creatorCtx.fill();
+
+                creatorCtx.font = "140px Arial";
+                creatorCtx.textAlign = "center";
+                creatorCtx.textBaseline = "middle";
+                creatorCtx.fillText(emoji, size / 2, size / 2 + 10);
+            }
+        };
+
+        // Apply generated smart icon to editor (Explicitly attached to window)
+        window.applySmartIcon = function() {
+            const dataUrl = creatorCanvas.toDataURL('image/png');
+            const img = new Image();
+            img.onload = () => {
+                currentImage = img;
+                renderFavicon();
+                showToast("تم تطبيق التصميم الذكي بنجاح!");
+            };
+            img.src = dataUrl;
+        };
+
+        // Process Image Upload
+        function processImage(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صالح.');
+                return;
+            }
+
+            loadingState.classList.remove('hidden');
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    currentImage = img;
+                    renderFavicon();
+                    loadingState.classList.add('hidden');
+                    showToast('تم رفع الصورة ومعالجتها بنجاح!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Live Render Favicon from Controls (Explicitly attached to window)
+        window.renderFavicon = function() {
+            if (!currentImage) return;
+
+            const rad = document.getElementById('borderRadius').value;
+            const pad = document.getElementById('padding').value;
+            document.getElementById('radiusVal').textContent = `${rad}%`;
+            document.getElementById('paddingVal').textContent = `${pad}%`;
+
+            const size = 256;
+            masterCanvas.width = size;
+            masterCanvas.height = size;
+            masterCtx.clearRect(0, 0, size, size);
+
+            const bgType = document.getElementById('bgType').value;
+            const bgColor = document.getElementById('bgColor').value;
+            const shadowEffect = document.getElementById('shadowEffect').value;
+
+            if (bgType === 'solid') {
+                masterCtx.fillStyle = bgColor;
+                masterCtx.beginPath();
+                const cornerRadius = (rad / 100) * size;
+                if (masterCtx.roundRect) {
+                    masterCtx.roundRect(0, 0, size, size, cornerRadius);
+                } else {
+                    masterCtx.rect(0, 0, size, size);
+                }
+                masterCtx.fill();
+            }
+
+            masterCtx.save();
+            if (rad > 0) {
+                masterCtx.beginPath();
+                const clipRadius = (rad / 100) * size;
+                if (masterCtx.roundRect) {
+                    masterCtx.roundRect(0, 0, size, size, clipRadius);
+                } else {
+                    masterCtx.rect(0, 0, size, size);
+                }
+                masterCtx.clip();
+            }
+
+            const paddingAmount = (pad / 100) * size;
+            const drawSize = size - (paddingAmount * 2);
+            
+            const minSide = Math.min(currentImage.width, currentImage.height);
+            const startX = (currentImage.width - minSide) / 2;
+            const startY = (currentImage.height - minSide) / 2;
+
+            masterCtx.drawImage(
+                currentImage, 
+                startX, startY, minSide, minSide, 
+                paddingAmount, paddingAmount, drawSize, drawSize 
+            );
+            masterCtx.restore();
+
+            const exportedDataUrl = masterCanvas.toDataURL('image/png');
+            
+            tabMockupIcon.src = exportedDataUrl;
+            googleMockupIcon.src = exportedDataUrl;
+            phoneMockupIcon.src = exportedDataUrl;
+
+            applyShadowStyle(tabMockupIcon, shadowEffect);
+            applyShadowStyle(googleMockupIcon, shadowEffect);
+            applyShadowStyle(phoneMockupIcon, shadowEffect);
+
+            previewSection.classList.remove('hidden');
+            downloadZipBtn.removeAttribute('disabled');
+        };
+
+        function applyShadowStyle(element, shadowClass) {
+            element.classList.remove('shadow-sm', 'shadow-lg');
+            if (shadowClass !== 'none') {
+                element.classList.add(shadowClass);
+            }
+        }
+
+        // Update Editor Trigger (Explicitly attached to window)
+        window.updateEditor = function() {
+            renderFavicon();
+        };
+
+        // Generate canvas for specific size
+        function getCanvasForSize(size) {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = size;
+            tempCanvas.height = size;
+            const tempCtx = tempCanvas.getContext('2d');
+
+            const rad = document.getElementById('borderRadius').value;
+            const pad = document.getElementById('padding').value;
+            const bgType = document.getElementById('bgType').value;
+            const bgColor = document.getElementById('bgColor').value;
+
+            if (bgType === 'solid') {
+                tempCtx.fillStyle = bgColor;
+                tempCtx.beginPath();
+                const cornerRadius = (rad / 100) * size;
+                if (tempCtx.roundRect) {
+                    tempCtx.roundRect(0, 0, size, size, cornerRadius);
+                } else {
+                    tempCtx.rect(0, 0, size, size);
+                }
+                tempCtx.fill();
+            }
+
+            tempCtx.save();
+            if (rad > 0) {
+                tempCtx.beginPath();
+                const clipRadius = (rad / 100) * size;
+                if (tempCtx.roundRect) {
+                    tempCtx.roundRect(0, 0, size, size, clipRadius);
+                } else {
+                    tempCtx.rect(0, 0, size, size);
+                }
+                tempCtx.clip();
+            }
+
+            const paddingAmount = (pad / 100) * size;
+            const drawSize = size - (paddingAmount * 2);
+
+            if (currentImage) {
+                const minSide = Math.min(currentImage.width, currentImage.height);
+                const startX = (currentImage.width - minSide) / 2;
+                const startY = (currentImage.height - minSide) / 2;
+
+                tempCtx.drawImage(
+                    currentImage, 
+                    startX, startY, minSide, minSide, 
+                    paddingAmount, paddingAmount, drawSize, drawSize
+                );
+            }
+            tempCtx.restore();
+            return tempCanvas;
+        }
+
+        // Download single PNG size (Explicitly attached to window)
+        window.downloadSingleSize = function(size) {
+            if (!currentImage) {
+                showToast('يرجى رفع صورة أولاً!');
+                return;
+            }
+            const canvas = getCanvasForSize(size);
+            const link = document.createElement('a');
+            link.download = `favicon-${size}x${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast(`تم تحميل المقاس ${size}x${size} بنجاح!`);
+        };
+
+        // Download Complete ZIP Package (Explicitly attached to window)
+        window.downloadZipPackage = async function() {
+            if (!currentImage) {
+                showToast('يرجى رفع صورة أولاً!');
+                return;
+            }
+
+            showToast('جاري تحضير الملف المضغوط...');
+            const zip = new JSZip();
+
+            const sizes = {
+                'favicon-16x16.png': 16,
+                'favicon-32x32.png': 32,
+                'favicon-48x48.png': 48,
+                'apple-touch-icon.png': 180,
+                'android-chrome-192x192.png': 192,
+                'android-chrome-512x512.png': 512,
+            };
+
+            for (const [filename, size] of Object.entries(sizes)) {
+                const canvas = getCanvasForSize(size);
+                const dataUrl = canvas.toDataURL('image/png');
+                const base64Data = dataUrl.split(',')[1];
+                zip.file(filename, base64Data, { base64: true });
+            }
+
+            const icoCanvas = getCanvasForSize(48);
+            const icoDataUrl = icoCanvas.toDataURL('image/png');
+            zip.file('favicon.ico', icoDataUrl.split(',')[1], { base64: true });
+
+            const manifest = {
+                name: "j.com.ly Application",
+                short_name: "j.com.ly App",
+                icons: [
+                    { src: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+                    { src: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" }
+                ],
+                theme_color: "#4f46e5",
+                background_color: "#ffffff",
+                display: "standalone"
+            };
+            zip.file('site.webmanifest', JSON.stringify(manifest, null, 2));
+
+            const instructions = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تعليمات تركيب الأيقونات - j.com.ly</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f4f4f9; color: #333; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { color: #4f46e5; }
+        pre { background: #1e1e2e; color: #f3f4f6; padding: 15px; border-radius: 8px; overflow-x: auto; direction: ltr; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>تهانينا! تم توليد أيقوناتك بنجاح بواسطة j.com.ly</h1>
+        <p>قم بنسخ الملفات المستخرجة إلى المجلد الرئيسي لموقعك (Root Directory) ثم أضف الكود التالي داخل وسم <code>&lt;head&gt;</code> في صفحات موقعك:</p>
+        <pre>
+&lt;link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"&gt;
+&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;
+&lt;link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"&gt;
+&lt;link rel="manifest" href="/site.webmanifest"&gt;
+&lt;meta name="theme-color" content="#4f46e5"&gt;
+        </pre>
+    </div>
+</body>
+</html>`;
+            zip.file('instructions.html', instructions);
+
+            try {
+                const content = await zip.generateAsync({ type: 'blob' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(content);
+                link.download = 'j-com-ly-favicons.zip';
+                link.click();
+                showToast('تم تحميل الحزمة بنجاح! تفقد مجلد التنزيلات.');
+            } catch (err) {
+                showToast('حدث خطأ أثناء توليد ملف الـ ZIP.');
+            }
+        };
+
+        // Copy HTML Snippet (Explicitly attached to window)
+        window.copyCode = function() {
+            const codeText = document.getElementById('htmlSnippet').textContent;
+            navigator.clipboard.writeText(codeText).then(() => {
+                showToast('تم نسخ كود التثبيت إلى الحافظة!');
+            });
+        };
+
+        // Modal triggers (Explicitly attached to window)
+        window.openModal = function(id) {
+            document.getElementById(id).classList.remove('hidden');
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        // Custom Toast Notification System (Explicitly attached to window)
+        window.showToast = function(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
